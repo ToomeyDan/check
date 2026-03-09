@@ -1,0 +1,11 @@
+This application will use Chat GPT to spell and grammar check a Microsoft Word document.
+
+Usage:
+    curl -X POST http://localhost:8080/api/grammar/check -F "file=@sample.docx"
+
+Response (JSON):
+{
+  "analysis": "1. Corrected Version:\n\nThe corrected text of your document...
+               2. Bullet list of changes made",
+  "originalLength": <number>
+}
