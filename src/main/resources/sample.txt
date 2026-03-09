@@ -1,0 +1,35 @@
+Given sample.docx
+curl -X POST http://localhost:8080/api/grammar/check -F "file=@sample.docx"
+
+received this response (JSON):
+{
+  "analysis": "1. Corrected Version:\n\nThis is a sample Word document. We want a document that may have punctuation and/or grammatical errors to scan and replace those errors.  \nThe process takes several seconds, even for a short document like this.  \nThe results include a reformatted letter and a numbered list of changes that were made. This allows you to revert any change that you disagree with.  \nI have not tried this on a large document. I think the token use and/or model of the LLM used may have to be adjusted to accommodate a larger document.  \nI could see this process as a step in a larger process where documents are obtained from one source and reproduced in another format or language. If the document being transformed is cleaner, that should make the overall process less error prone.\n\n2. List of Changes Made:  \n- Changed \"and/or grammatical errors to scan the document and replace those conditions.\" to \"and/or grammatical errors to scan and replace those errors.\" for clarity and conciseness.  \n- Corrected \"reformmated\" to \"reformatted.\"  \n- Added a comma after \"This allows you to revert any change that you disagree with.\" to separate sentences properly.  \n- Replaced \"doc\" with \"document\" for formality and consistency.  \n- Added a comma after \"If the document being transformed is cleaner\" to improve readability.  \n- Changed \"that should make the overall process less error prone\" to \"that should make the overall process less error prone.\" by adding a period at the end.  \n- Removed extra spaces after periods for consistent spacing.",
+  "originalLength": 775
+}
+
+Reformat to convert \n to CRLF and breakout the 2 response values:
+{
+  "analysis":
+    1. Corrected Version:
+      This is a sample Word document. We want a document that may have punctuation and/or grammatical errors to scan and replace those errors.
+
+      The process takes several seconds, even for a short document like this.
+
+      The results include a reformatted letter and a numbered list of changes that were made. This allows you to revert any change that you disagree with.
+
+      I have not tried this on a large document. I think the token use and/or model of the LLM used may have to be adjusted to accommodate a larger document.
+
+      I could see this process as a step in a larger process where documents are obtained from one source and reproduced in another format or language. If the
+      document being transformed is cleaner, that should make the overall process less error prone.
+
+    2. List of Changes Made:
+    - Changed \"and/or grammatical errors to scan the document and replace those conditions.\" to \"and/or grammatical errors to scan and replace those errors.\" for clarity and conciseness.
+    - Corrected \"reformmated\" to \"reformatted.\"
+    - Added a comma after \"This allows you to revert any change that you disagree with.\" to separate sentences properly.
+    - Replaced \"doc\" with \"document\" for formality and consistency.
+    - Added a comma after \"If the document being transformed is cleaner\" to improve readability.
+    - Changed \"that should make the overall process less error prone\" to \"that should make the overall process less error prone.\" by adding a period at the end.
+    - Removed extra spaces after periods for consistent spacing.,
+
+  "originalLength": 775
+}
